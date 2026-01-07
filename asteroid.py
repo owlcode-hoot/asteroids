@@ -1,6 +1,6 @@
 import pygame
 from circleshape import CircleShape
-from constants import
+from constants import *
 
 
 class Asteroid(CircleShape):
