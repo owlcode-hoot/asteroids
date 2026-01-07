@@ -21,6 +21,7 @@ class CircleShape(pygame.sprite.Sprite):
         # must override
         pass
 
+    #collision detection using the center point of one object to another and comparing it to the radius of both circles
     def collides_with(self, other):
         distance = self.position.distance_to(other.position)
         return distance <= self.radius + other.radius

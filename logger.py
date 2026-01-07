@@ -3,6 +3,8 @@ import json
 import math
 from datetime import datetime
 
+#they gave me this.... idk wtf is happening lmfao
+
 __all__ = ["log_state", "log_event"]
 
 _FPS = 60

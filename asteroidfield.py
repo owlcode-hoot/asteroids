@@ -3,7 +3,7 @@ import random
 from asteroid import Asteroid
 from constants import *
 
-
+#i didn't do any of this. idk wtf is happening here
 class AsteroidField(pygame.sprite.Sprite):
     edges = [
         [
