@@ -8,6 +8,8 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         
         self.rotation = 0
+        self.shot_cooldown = 0
+
     #player object that's drawn to screen
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -26,6 +28,8 @@ class Player(CircleShape):
     #player inputs and what the buttons call
     def update(self, dt):
         keys = pygame.key.get_pressed()
+        #decreasing shot cd each frame
+        self.shot_cooldown -= dt
 
         if keys[pygame.K_a]:
             self.rotate(dt * -1)
@@ -35,8 +39,12 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(dt * -1)
-        if keys[pygame.K_SPACE]:
+
+        #put shot cooldown here; update is already concerned with input and WHEN actions occur. shoot function is what's happening after it's called
+        if keys[pygame.K_SPACE] and self.shot_cooldown <= 0:
             self.shoot()
+            self.shot_cooldown = PLAYER_SHOOT_COOLDOWN_SECONDS
+        
             
     #linear movement
     def move(self, dt):

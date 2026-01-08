@@ -57,6 +57,16 @@ def main():
         #updates new game states
         updatable.update(dt)
 
+        #iterates over asteroids/shots detecting collision .kills them if they do 
+        for i in asteroids:
+            for s in shots:
+                if s.collides_with(i):
+                    log_event("asteroid_shot")
+                    #removes Sprite class from all groups, still "exists" but is no longer updates, drawn or involved in group-based collision checks
+                    s.kill()
+                    i.split()
+                    
+
         #iterates over asteroids, detects collision, if hit game ends and closes
         for i in asteroids:
             if i.collides_with(p1):
